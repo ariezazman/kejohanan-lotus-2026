@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Kejohanan Catur Terbuka Lotus's 2026</title>
+<meta name="description" content="26 Disember 2026, Food Court Lotus's Kota Bharu. Percuma untuk Ahli Aktif PCNK 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --latar: #12070a; --merah: #b3131a; --merah-gelap: #7a0a10; --emas: #edc96b; --krim: #f7f2e7;
+    --teks: #221a1a; --kelabu: #655a57; --garis: #ddd2c2; --hijau: #17693b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--teks); font: 16px/1.5 Montserrat, system-ui, sans-serif;
+    background: radial-gradient(90% 420px at 85% 0, #6d1712, transparent) no-repeat var(--latar); }
+  main, header, footer { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+  header { color: var(--krim); padding-top: 24px; }
+  header img { width: 104px; height: auto; display: block; }
+  h1 { font: 400 clamp(34px, 10.5vw, 54px)/1.1 Anton, Impact, sans-serif; text-transform: uppercase; margin: 14px 0 16px; }
+  h1 span { display: block; color: #22a9c9; } h1 i { color: #ffb20f; font-style: normal; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 20px; font-size: 15px; }
+  dt { color: var(--emas); } dd { margin: 0; font-weight: 600; }
+  .kad { background: var(--krim); border-radius: 14px; padding: 20px 18px; margin-bottom: 14px; }
+  .kad.penuh { border: 2px solid var(--emas); }
+  h2 { font-size: 18px; margin: 0 0 6px; } p { margin: 0 0 12px; }
+  .nota { font-size: 14px; color: var(--kelabu); }
+  label.f { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input[type=text], input[type=tel] { width: 100%; padding: 12px; border: 1px solid #a89c8c; border-radius: 8px; font: inherit; background: #fff; }
+  :focus-visible { outline: 3px solid #22a9c9; outline-offset: 2px; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 10px; padding: 14px; margin-top: 18px; font: 700 16px Montserrat, sans-serif;
+    background: var(--merah); color: #fff; cursor: pointer; text-align: center; text-decoration: none; }
+  .btn:hover { background: var(--merah-gelap); } .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.alt { background: none; color: var(--merah-gelap); border: 2px solid currentColor; padding: 12px; margin-top: 10px; }
+  .pemain { display: flex; gap: 12px; align-items: center; border: 1px solid var(--garis); background: #fff; border-radius: 10px; padding: 12px; margin-top: 8px; }
+  .pemain input { width: 20px; height: 20px; flex: none; accent-color: var(--merah); }
+  .pemain div { min-width: 0; overflow-wrap: anywhere; } .pemain b { display: block; }
+  .pemain small { font-size: 13px; color: var(--kelabu); } .pemain small.ok { color: var(--hijau); font-weight: 600; }
+  .ralat { background: #fbe3e1; color: var(--merah-gelap); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 14px 0 0; }
+  .siap h2 { color: var(--hijau); font-size: 21px; }
+  footer { color: #cdbfb4; font-size: 14px; padding-bottom: 36px; } footer a { color: var(--emas); white-space: nowrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Persatuan Catur Negeri Kelantan" width="104" height="104">
+  <h1>Kejohanan Catur Terbuka <span>Lotus<i>’s</i> 2026</span></h1>
+  <dl>
+    <dt>Tarikh</dt><dd>Sabtu, 26 Disember 2026, 9:00 pagi – 2:00 petang</dd>
+    <dt>Tempat</dt><dd>Food Court, Lotus's Kota Bharu</dd>
+    <dt>Format</dt><dd>Rapid 10 minit, 7 pusingan</dd>
+    <dt>Yuran</dt><dd>Percuma untuk Ahli Aktif PCNK 2027</dd>
+    <dt>Tutup</dt><dd>24 Disember, 11:59 malam<span id="baki"></span></dd>
+  </dl>
+</header>
+
+<main>
+  <div id="tutup" class="kad" role="status" hidden></div>
+
+  <form id="fCari" class="kad" novalidate>
+    <h2>Daftar pemain</h2>
+    <p class="nota">Masukkan No Ahli dan no. WhatsApp yang didaftarkan sebagai Ahli Aktif PCNK. Ibu bapa boleh mendaftar semua anak sekali gus.</p>
+    <label class="f" for="no">No Ahli</label>
+    <input type="text" id="no" placeholder="PCNK-0001" autocapitalize="characters" autocomplete="off">
+    <label class="f" for="wa">No. WhatsApp</label>
+    <input type="tel" id="wa" placeholder="012-3456789" autocomplete="tel">
+    <p class="ralat" id="ralatCari" role="alert" hidden></p>
+    <button class="btn">Cari nama saya</button>
+  </form>
+
+  <form id="fPilih" class="kad" hidden>
+    <h2>Siapa yang akan bermain?</h2>
+    <div id="senarai"></div>
+    <p class="ralat" id="ralatPilih" role="alert" hidden></p>
+    <button class="btn" id="hantar">Daftar kejohanan</button>
+    <button type="button" class="btn alt" id="kembali">Guna No Ahli lain</button>
+  </form>
+
+  <div id="siap" class="kad siap" role="status" tabindex="-1" hidden></div>
+
+  <div class="kad penuh" id="belumAhli">
+    <h2>Belum jadi Ahli Aktif 2027?</h2>
+    <p>Daftar dahulu: RM30 dewasa, RM15 bawah 17 tahun. Anda akan menerima No Ahli serta-merta, kemudian kembali ke sini untuk mendaftar kejohanan.</p>
+    <a class="btn alt" href="https://borangahli.pcnk.org/" target="_blank" rel="noopener">Buka borang Ahli Aktif</a>
+  </div>
+</main>
+
+<footer>
+  <p>Sebarang pertanyaan: Coach Ariez <a href="tel:+60179808962">017-980 8962</a>, Cikgu Azizul <a href="tel:+60196138802">019-613 8802</a></p>
+</footer>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyS_WdTxqR8Tw-JWnR6ENeCCp8v5K2ti39mH1XM1lW-f4l9BaQsavXKQ5NL9797mNtO/exec';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const papar = (id, ya) => { $(id).hidden = !ya; };
+const ralat = (id, msg) => { $(id).textContent = msg || ''; papar(id, msg); };
+const STATUS = {
+  aktif: ['ok', 'Ahli Aktif 2027'],
+  proses: ['', 'Yuran ahli sedang disemak. Boleh daftar sekarang.'],
+  berdaftar: ['ok', 'Sudah berdaftar untuk kejohanan ini'],
+  tidak: ['', 'Belum Ahli Aktif 2027. Sila bayar yuran ahli dahulu.']
+};
+let carian = null;
+
+// text/plain mengelakkan CORS preflight, yang tidak disokong oleh Apps Script.
+async function panggil(fn, ...args) {
+  let r;
+  try {
+    r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) });
+    if (!r.ok) throw 0;
+    r = await r.json();
+  } catch (e) { throw new Error('Sambungan ke pelayan gagal. Sila semak internet dan cuba lagi.'); }
+  if (!r.ok) throw new Error(r.error);
+  return r.data;
+}
+
+async function sibuk(btn, teks, kerja) {
+  const asal = btn.textContent;
+  btn.disabled = true; btn.textContent = teks;
+  try { await kerja(); } finally { btn.disabled = false; btn.textContent = asal; }
+}
+
+async function muatConfig() {
+  try {
+    const c = await panggil('getConfig');
+    $('baki').textContent = c.buka ? ' (' + c.baki + ' daripada ' + c.had + ' tempat masih kosong)' : '';
+    if (!c.buka) {
+      $('tutup').innerHTML = '<h2>' + (c.tamat ? 'Pendaftaran telah ditutup' : 'Kejohanan sudah penuh') + '</h2><p>' +
+        (c.tamat ? 'Pendaftaran ditutup pada 24 Disember 2026.' : 'Kesemua ' + c.had + ' tempat telah diisi.') +
+        ' Sila hubungi penganjur untuk pertanyaan.</p>';
+      papar('tutup', true); papar('fCari', false); papar('belumAhli', false);
+    }
+  } catch (e) { /* borang masih boleh digunakan; pelayan menyemak had dan tarikh semula */ }
+}
+
+$('fCari').addEventListener('submit', ev => {
+  ev.preventDefault(); ralat('ralatCari');
+  sibuk(ev.target.querySelector('.btn'), 'Mencari…', async () => {
+    try {
+      const input = { noAhli: $('no').value, wa: $('wa').value };
+      const { ahli } = await panggil('cariAhli', input.noAhli, input.wa);
+      carian = input;
+      const layak = ahli.filter(a => a.status === 'aktif' || a.status === 'proses');
+      $('senarai').innerHTML = ahli.map(a => {
+        const boleh = layak.includes(a), [kelas, teks] = STATUS[a.status];
+        return `<label class="pemain"><input type="checkbox" value="${esc(a.noAhli)}" ${boleh ? '' : 'disabled'} ${boleh && layak.length === 1 ? 'checked' : ''}>
+          <div><b>${esc(a.nama)}</b><small>${esc(a.noAhli)}</small><br><small class="${kelas}">${teks}</small></div></label>`;
+      }).join('');
+      papar('hantar', layak.length); ralat('ralatPilih');
+      papar('fCari', false); papar('fPilih', true);
+    } catch (e) { ralat('ralatCari', e.message); }
+  });
+});
+
+$('fPilih').addEventListener('submit', ev => {
+  ev.preventDefault(); ralat('ralatPilih');
+  const pilihan = [...document.querySelectorAll('#senarai input:checked')].map(i => i.value);
+  if (!pilihan.length) return ralat('ralatPilih', 'Sila pilih sekurang-kurangnya seorang pemain.');
+  sibuk($('hantar'), 'Mendaftar…', async () => {
+    try {
+      const { ahli } = await panggil('daftar', { ...carian, pilihan });
+      $('siap').innerHTML = '<h2>Pendaftaran berjaya</h2>' +
+        ahli.map(a => `<div class="pemain"><div><b>${esc(a.nama)}</b><small>${esc(a.noAhli)}</small></div></div>`).join('') +
+        '<p style="margin-top:14px">Jumpa pada Sabtu, 26 Disember 2026, 9:00 pagi di Food Court, Lotus\'s Kota Bharu.</p>' +
+        (ahli.some(a => a.status === 'proses') ? '<p class="nota">Penyertaan tertakluk kepada pengesahan bayaran yuran ahli oleh PCNK.</p>' : '') +
+        '<button type="button" class="btn alt" onclick="location.reload()">Daftar pemain lain</button>';
+      papar('fPilih', false); papar('belumAhli', false); papar('siap', true); $('siap').focus();
+    } catch (e) { ralat('ralatPilih', e.message); }
+  });
+});
+
+$('kembali').onclick = () => { papar('fPilih', false); papar('fCari', true); $('no').focus(); };
+muatConfig();
+</script>
+</body>
+</html>
