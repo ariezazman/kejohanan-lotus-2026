@@ -49,6 +49,7 @@
   .pemain div { min-width: 0; overflow-wrap: anywhere; } .pemain b { display: block; }
   .pemain small { font-size: 13px; color: var(--kelabu); } .pemain small.ok { color: var(--hijau); font-weight: 600; }
   .ralat { background: #fbe3e1; color: var(--merah-gelap); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 14px 0 0; }
+  .btn.wa { background: #12703a; } .btn.wa:hover { background: #0c5229; }
   .siap h2 { color: var(--hijau); font-size: 21px; }
   footer { color: #cdbfb4; font-size: 14px; padding-bottom: 36px; } footer a { color: var(--emas); white-space: nowrap; }
   [hidden] { display: none !important; }
@@ -204,11 +205,13 @@ $('fPilih').addEventListener('submit', ev => {
   if (!pilihan.length) return ralat('ralatPilih', 'Sila pilih sekurang-kurangnya seorang pemain.');
   sibuk($('hantar'), 'Mendaftar…', async () => {
     try {
-      const { ahli } = await panggil('daftar', { ...carian, pilihan });
+      const { ahli, grup } = await panggil('daftar', { ...carian, pilihan });
       $('siap').innerHTML = '<h2>Pendaftaran berjaya</h2>' +
         ahli.map(a => `<div class="pemain"><div><b>${esc(a.nama)}</b><small>${esc(a.noAhli)}</small></div></div>`).join('') +
         '<p style="margin-top:14px">Jumpa pada Sabtu, 26 Disember 2026, 9:00 pagi di Food Court, Lotus\'s Kota Bharu.</p>' +
         (ahli.some(a => a.status === 'proses') ? '<p class="nota">Penyertaan tertakluk kepada pengesahan bayaran yuran ahli oleh PCNK.</p>' : '') +
+        (/^https:\/\/chat\.whatsapp\.com\//.test(grup) ? '<p style="margin-top:18px"><b>Langkah seterusnya:</b> sertai group WhatsApp untuk maklumat terkini.</p>' +
+          `<a class="btn wa" style="margin-top:0" href="${esc(grup)}" target="_blank" rel="noopener">Sertai group Ahli Aktif PCNK 2027</a>` : '') +
         '<button type="button" class="btn alt" onclick="location.reload()">Daftar pemain lain</button>';
       papar('fPilih', false); papar('belumAhli', false); papar('siap', true); $('siap').focus(); muatConfig();
     } catch (e) { ralat('ralatPilih', e.message); }
