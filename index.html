@@ -21,6 +21,18 @@
   h1 span { display: block; color: #22a9c9; } h1 i { color: #ffb20f; font-style: normal; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 20px; font-size: 15px; }
   dt { color: var(--emas); } dd { margin: 0; font-weight: 600; }
+  .kira { border: 2px solid var(--emas); border-radius: 14px; background: #2a0d10; padding: 16px 18px; margin-bottom: 14px; text-align: center; }
+  .kira p { margin: 0; font-weight: 600; }
+  .angka { font: 400 76px/1.1 Anton, Impact, sans-serif; color: var(--emas); font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; border-radius: 5px; background: #57292b; overflow: hidden; margin: 10px 0 6px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--emas); transition: width .6s; }
+  .kira .kecil { font-size: 14px; color: #e0d3c6; }
+  .kira.sikit .angka { color: #ff8a5c; } .kira.sikit .bar i { background: #ff8a5c; }
+  #tempat + #masa { border-top: 1px solid #57292b; margin-top: 14px; padding-top: 12px; }
+  #tempat[hidden] + #masa { border: 0; margin: 0; padding: 0; }
+  .jam { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .jam div { background: #451518; border-radius: 8px; padding: 6px 2px; font-size: 13px; }
+  .jam b { display: block; font: 400 28px/1.2 Anton, Impact, sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
   .kad { background: var(--krim); border-radius: 14px; padding: 20px 18px; margin-bottom: 14px; }
   .kad.penuh { border: 2px solid var(--emas); }
   h2 { font-size: 18px; margin: 0 0 6px; } p { margin: 0 0 12px; }
@@ -51,8 +63,20 @@
     <dt>Tempat</dt><dd>Food Court, Lotus's Kota Bharu</dd>
     <dt>Format</dt><dd>Rapid 10 minit, 7 pusingan</dd>
     <dt>Yuran</dt><dd>Percuma untuk Ahli Aktif PCNK 2027</dd>
-    <dt>Tutup</dt><dd>24 Disember, 11:59 malam<span id="baki"></span></dd>
+    <dt>Tutup</dt><dd>24 Disember, 11:59 malam</dd>
   </dl>
+  <section class="kira" id="kira" aria-label="Baki tempat dan masa pendaftaran">
+    <div id="tempat">
+      <p id="tajukBaki">Tempat masih kosong</p>
+      <div class="angka" id="baki">…</div>
+      <div class="bar" aria-hidden="true"><i id="isi"></i></div>
+      <p class="kecil" id="terisi">Menyemak bilangan terkini</p>
+    </div>
+    <div id="masa" role="timer" aria-live="off">
+      <p>Pendaftaran ditutup dalam</p>
+      <div class="jam"><div><b id="hari">0</b>hari</div><div><b id="jam">0</b>jam</div><div><b id="minit">0</b>minit</div><div><b id="saat">0</b>saat</div></div>
+    </div>
+  </section>
 </header>
 
 <main>
@@ -125,15 +149,35 @@ async function sibuk(btn, teks, kerja) {
 async function muatConfig() {
   try {
     const c = await panggil('getConfig');
-    $('baki').textContent = c.buka ? ' (' + c.baki + ' daripada ' + c.had + ' tempat masih kosong)' : '';
+    const sikit = c.baki <= 30;
+    $('baki').textContent = c.baki;
+    $('isi').style.width = (c.had - c.baki) / c.had * 100 + '%';
+    $('terisi').textContent = (c.had - c.baki) + ' daripada ' + c.had + ' tempat sudah diisi';
+    $('tajukBaki').textContent = sikit ? 'Hampir penuh! Baki tempat' : 'Tempat masih kosong';
+    $('kira').classList.toggle('sikit', sikit);
+    papar('tempat', true); papar('kira', c.buka);
     if (!c.buka) {
       $('tutup').innerHTML = '<h2>' + (c.tamat ? 'Pendaftaran telah ditutup' : 'Kejohanan sudah penuh') + '</h2><p>' +
         (c.tamat ? 'Pendaftaran ditutup pada 24 Disember 2026.' : 'Kesemua ' + c.had + ' tempat telah diisi.') +
         ' Sila hubungi penganjur untuk pertanyaan.</p>';
-      papar('tutup', true); papar('fCari', false); papar('belumAhli', false);
+      papar('tutup', $('siap').hidden); papar('fCari', false); papar('belumAhli', false);
     }
-  } catch (e) { /* borang masih boleh digunakan; pelayan menyemak had dan tarikh semula */ }
+  } catch (e) { // borang masih boleh digunakan; pelayan menyemak had dan tarikh semula
+    if (isNaN(parseInt($('baki').textContent))) papar('tempat', false);
+  }
 }
+
+// Kiraan masa tutup. Mesti sama dengan TUTUP dalam Code.gs.
+const TUTUP = Date.parse('2026-12-24T23:59:59+08:00');
+function detik() {
+  const s = Math.max(0, Math.floor((TUTUP - Date.now()) / 1000));
+  $('hari').textContent = Math.floor(s / 86400);
+  $('jam').textContent = Math.floor(s / 3600) % 24;
+  $('minit').textContent = Math.floor(s / 60) % 60;
+  $('saat').textContent = s % 60;
+  if (!s) { clearInterval(jam); papar('masa', false); setTimeout(muatConfig, 2000); }
+}
+const jam = setInterval(detik, 1000);
 
 $('fCari').addEventListener('submit', ev => {
   ev.preventDefault(); ralat('ralatCari');
@@ -166,13 +210,16 @@ $('fPilih').addEventListener('submit', ev => {
         '<p style="margin-top:14px">Jumpa pada Sabtu, 26 Disember 2026, 9:00 pagi di Food Court, Lotus\'s Kota Bharu.</p>' +
         (ahli.some(a => a.status === 'proses') ? '<p class="nota">Penyertaan tertakluk kepada pengesahan bayaran yuran ahli oleh PCNK.</p>' : '') +
         '<button type="button" class="btn alt" onclick="location.reload()">Daftar pemain lain</button>';
-      papar('fPilih', false); papar('belumAhli', false); papar('siap', true); $('siap').focus();
+      papar('fPilih', false); papar('belumAhli', false); papar('siap', true); $('siap').focus(); muatConfig();
     } catch (e) { ralat('ralatPilih', e.message); }
   });
 });
 
 $('kembali').onclick = () => { papar('fPilih', false); papar('fCari', true); $('no').focus(); };
-muatConfig();
+detik(); muatConfig();
+// Kemas kini baki setiap 2 minit selagi halaman sedang dilihat, dan apabila pengguna kembali ke halaman.
+setInterval(() => { if (!document.hidden && Date.now() < TUTUP) muatConfig(); }, 120000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) muatConfig(); });
 </script>
 </body>
 </html>
